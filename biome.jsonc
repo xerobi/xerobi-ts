@@ -5,5 +5,7 @@
     "clientKind": "git",
     "useIgnoreFile": true
   },
+  // Biome rewrites YAML front matter, which breaks VitePress pages and agent skills.
+  "files": { "includes": ["**", "!**/*.md"] },
   "plugins": ["@xerobi/biome/presets/recommended"]
 }

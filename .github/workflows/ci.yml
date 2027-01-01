@@ -27,9 +27,11 @@ jobs:
           package-manager-cache: false
       - run: bun install --frozen-lockfile
       - run: bunx --no-install biome check .
-      - run: npm run --if-present typecheck
-      - run: npm run --if-present test
-      - run: npm run --if-present build
+      - run: bun run typecheck
+      # Tests inspect the built package, so build first.
+      - run: bun run build
+      - run: bun run test
+      - run: bun run docs:build
 
   secrets:
     name: Secret scan

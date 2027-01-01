@@ -23,13 +23,13 @@ commit-msg:
       run: bunx --no-install commitlint --edit {1}
 
 pre-push:
-  parallel: true
+  parallel: false
   jobs:
     - name: biome-check
       run: bunx --no-install biome check .
 
     - name: typecheck
-      run: npm run --if-present typecheck
+      run: bun run typecheck
 
     - name: tests
-      run: npm run --if-present test
+      run: bun run build && bun run test

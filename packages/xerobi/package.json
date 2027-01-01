@@ -1,0 +1,61 @@
+{
+  "name": "xerobi",
+  "version": "0.1.0",
+  "description": "Official TypeScript SDK and CLI for the Xerobi ecosystem. Tree-shakeable, zero dependencies.",
+  "keywords": [
+    "xerobi",
+    "sdk",
+    "cli",
+    "speedtest",
+    "speed-test",
+    "bandwidth",
+    "latency"
+  ],
+  "homepage": "https://xerobi.github.io/xerobi-ts/",
+  "bugs": "https://github.com/xerobi/xerobi-ts/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xerobi/xerobi-ts.git",
+    "directory": "packages/xerobi"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./speed": {
+      "types": "./dist/speed.d.ts",
+      "default": "./dist/speed.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "default": "./dist/core.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "xerobi": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown && bun ../../scripts/notices.ts"
+  },
+  "devDependencies": {
+    "@xerobi/cli": "workspace:*",
+    "@xerobi/core": "workspace:*",
+    "@xerobi/speed": "workspace:*",
+    "picocolors": "1.1.1"
+  }
+}

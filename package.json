@@ -3,23 +3,32 @@
   "private": true,
   "scripts": {
     "build": "turbo run build",
-    "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json",
+    "check-types": "tsc -p tsconfig.json",
     "check": "biome check .",
     "fix": "biome check --write .",
-    "lint:plugins": "biome lint --only=plugin ."
+    "lint:plugins": "biome lint --only=plugin .",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "publish": "bun scripts/publish.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@types/node": "^22.20.0",
     "@xerobi/biome": "^0.2.8",
+    "esbuild": "^0.28.0",
     "lefthook": "^2.3.3",
-    "prettier": "3.9.6",
+    "rolldown": "1.6.0",
+    "tsdown": "0.23.13",
     "turbo": "^2.11.19",
-    "typescript": "7.1.2"
+    "typescript": "7.1.2",
+    "vitepress": "1.6.4",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=24"
@@ -31,7 +40,8 @@
     }
   },
   "workspaces": [
-    "apps/*",
     "packages/*"
-  ]
+  ],
+  "license": "MIT",
+  "type": "module"
 }
